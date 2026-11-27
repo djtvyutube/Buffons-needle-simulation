@@ -989,6 +989,26 @@ body.modal-open { overflow: hidden; }
 .modal-check input { margin-top: 3px; }
 .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
+/* Responsive Safety & Touch Ergonomics */
+html, body { overflow-x: clip; max-width: 100%; }
+.hero-block > *,
+.figures-grid > *,
+.diag-layout > *,
+.bottom-layout > *,
+.history-grid > * { min-width: 0; }
+.table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.term-popover { max-width: min(340px, calc(100vw - 24px)); }
+.btn, .seg-btn, .setting-toggle, .select-clean, .footer-link { touch-action: manipulation; }
+.kv-table td, .kv-table th { overflow-wrap: anywhere; }
+.math-display { overflow-x: auto; max-width: 100%; }
+
+/* Standard Desktop / Laptop (1280px - 1559px) */
+@media (min-width: 1280px) and (max-width: 1559px) {
+    .paper { max-width: 1240px; padding: 38px 30px 80px; }
+    #chartCanvas { height: 380px; }
+    #angleCanvas { height: 220px; }
+}
+
 /* Ultrawide Monitor Adaptations (21:9 & 32:9) */
 @media (min-width: 1560px) {
     .paper { max-width: 1500px; padding: 40px 36px 84px; }
@@ -1009,7 +1029,9 @@ body.modal-open { overflow: hidden; }
     .history-grid { grid-template-columns: 1.35fr 1fr; gap: 34px; }
 }
 
+/* Tablet & Narrow Desktop */
 @media (max-width: 960px) {
+    .paper { padding: 28px 20px 60px; }
     .hero-block,
     .figures-grid,
     .diag-layout,
@@ -1022,13 +1044,51 @@ body.modal-open { overflow: hidden; }
         border-bottom: 1px solid var(--rule);
     }
     .gpu-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #chartCanvas { height: 320px; }
 }
 
+/* Mobile */
 @media (max-width: 620px) {
-    .paper { padding: 20px 14px 48px; }
-    .manual-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .gpu-results { grid-template-columns: 1fr; }
-    .res-row, .res-axis { grid-template-columns: 50px 1fr 130px; gap: 8px; }
+    .paper { padding: 18px 12px 44px; }
+    .masthead { margin-bottom: 22px; }
+    .masthead .abstract { font-size: 0.94rem; }
+    .meta-strip { gap: 10px 14px; }
+    .meta-items { gap: 6px 12px; }
+    .meta-actions { width: 100%; justify-content: flex-start; }
+    .section { margin-bottom: 26px; }
+    .hero-block,
+    .figure-box,
+    .panel-card,
+    .gpu-section { padding: 14px; }
+    .equation-line { font-size: 0.8rem; gap: 8px; padding: 10px 12px; }
+    .kv-table { font-size: 0.81rem; }
+    .kv-table th, .kv-table td { padding: 7px 6px 7px 0; }
+    .btn, .seg-btn, .setting-toggle, .select-clean { min-height: 36px; padding: 6px 10px; }
+    .btn-group { flex-wrap: wrap; max-width: 100%; }
+    .figure-toolbar { gap: 8px; }
+    .ctrl-row { gap: 6px; }
+    #chartCanvas { height: 260px; }
+    #angleCanvas { height: 185px; }
+    .manual-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .gpu-input { flex: 1 1 100%; min-width: 0; width: 100%; min-height: 40px; }
+    .gpu-results { grid-template-columns: 1fr; gap: 10px; }
+    .res-row, .res-axis { grid-template-columns: 48px 1fr 116px; gap: 8px; font-size: 0.72rem; }
+    .booktabs { font-size: 0.78rem; }
+    .booktabs thead th, .booktabs tbody td { padding: 7px 8px; white-space: nowrap; }
+    .booktabs tbody td.prose-td { white-space: normal; min-width: 150px; }
+    .paper-footer { flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 32px; }
+    .modal-backdrop { padding: 12px; }
+    .modal-box { padding: 18px 16px; }
+    .modal-actions { flex-wrap: wrap; }
+}
+
+/* Small Mobile (<= 420px) */
+@media (max-width: 420px) {
+    .paper { padding: 14px 10px 36px; }
+    .pi-readout { font-size: 1.65rem; }
+    #chartCanvas { height: 230px; }
+    #angleCanvas { height: 170px; }
+    .res-row, .res-axis { grid-template-columns: 42px 1fr 94px; gap: 6px; font-size: 0.69rem; }
 }
 </style>
 </head>
@@ -1390,6 +1450,7 @@ body.modal-open { overflow: hidden; }
             <p class="panel-desc" data-i18n="tbl1_desc">
                 Deneyin teorik Buffon dağılımıyla uyumu. İlk iki satır gerçek π sabitini kullanmadan doğrudan gözlenen atışlardan üretilir.
             </p>
+            <div class="table-scroll">
             <table class="booktabs">
                 <thead>
                     <tr>
@@ -1462,6 +1523,7 @@ body.modal-open { overflow: hidden; }
                     </tr>
                 </tbody>
             </table>
+            </div>
         </div>
 
         <div class="diag-layout">
