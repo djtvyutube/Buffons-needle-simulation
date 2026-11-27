@@ -1747,6 +1747,7 @@ body.modal-open { overflow: hidden; }
         <span data-i18n="footer_brand">Buffon'un Kibrit Deneyi · Canlı Sayısal Simülasyon Platformu</span>
         <div class="ctrl-row" style="gap:14px;">
             <span id="footerHeartbeat">Son güncelleme: —</span>
+            <a href="https://github.com/djtvyutube/Buffons-needle-simulation" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
             <button id="btnOpenDisclaimer" class="footer-link" type="button">Sorumluluk Reddi</button>
         </div>
     </footer>
