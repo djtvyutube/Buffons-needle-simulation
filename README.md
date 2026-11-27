@@ -4,6 +4,8 @@ English | [Türkçe](README.tr.md)
 
 A continuous Monte Carlo simulation of Buffon's needle problem (1777). A background Python daemon drops needles around the clock, tracks convergence toward $\pi$, runs live statistical checks, and optionally accepts cryptographically verified GPU contributions from visitors via WebGPU or WebGL2.
 
+**Live Demo:** https://gokayhub.xyz/kibritdeneyi/
+
 ---
 
 ## How the Experiment Works
