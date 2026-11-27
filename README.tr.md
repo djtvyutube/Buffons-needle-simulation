@@ -4,6 +4,8 @@
 
 Buffon'un 1777 tarihli iğne (kibrit) probleminin kesintisiz Monte Carlo simülasyonu. Arka planda çalışan bir Python servisi sürekli atış yapar, $\pi$ yakınsamasını ve istatistiksel testleri canlı olarak izler; isteğe bağlı olarak ziyaretçilerden WebGPU veya WebGL2 üzerinden kriptografik doğrulamalı GPU katkısı kabul eder.
 
+**Canlı Demo:** https://gokayhub.xyz/kibritdeneyi/
+
 ---
 
 ## Deney Nasıl Çalışır?
