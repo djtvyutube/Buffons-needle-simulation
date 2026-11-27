@@ -1,0 +1,9 @@
+{
+  "allow_external_gpu_contributions": true,
+  "gpu_min_submit_cooldown_sec": 3.0,
+  "gpu_min_window_throws": 1000,
+  "gpu_max_passes_per_window": 256,
+  "engine_batch_size": 100000,
+  "engine_tick_interval": 0.20,
+  "default_language": "auto"
+}
